@@ -137,6 +137,7 @@ const serviceOptions = [
 export default function App() {
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     phone: '',
     service: '',
     message: ''
@@ -155,7 +156,7 @@ export default function App() {
     });
 
     alert('Thanks. Dante will get back to you as soon as possible.');
-    setFormData({ name: '', phone: '', service: '', message: '' });
+    setFormData({ name: '', email: '', phone: '', service: '', message: '' });
   };
 
   const scrollToForm = () => {
@@ -416,14 +417,18 @@ export default function App() {
             <p className="text-lg text-slate-600">Send the details or call/text {phoneDisplay} for the fastest response.</p>
           </div>
 
-          <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-6 shadow-2xl md:p-10">
-            <input type="hidden" name="form-name" value="quote" />
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-6 shadow-2xl md:p-10">
+            <input type="hidden" name="form-name" value="contact" />
             <p className="hidden">
               <label>Do not fill this out: <input name="bot-field" /></label>
             </p>
             <div className="mb-6">
               <label className="mb-3 block text-lg font-black text-slate-950">Name *</label>
               <input type="text" name="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500" placeholder="Your name" />
+            </div>
+            <div className="mb-6">
+              <label className="mb-3 block text-lg font-black text-slate-950">Email *</label>
+              <input type="email" name="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500" placeholder="you@example.com" />
             </div>
             <div className="mb-6">
               <label className="mb-3 block text-lg font-black text-slate-950">Phone Number *</label>
