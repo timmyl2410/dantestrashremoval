@@ -36,46 +36,52 @@ const services = [
 
 const galleryProjects = [
   {
+    title: 'Shed Removal',
+    caption: 'Old backyard shed removed completely, leaving the area open and ready for the next project.',
+    before: '/before1.JPEG',
+    after: '/after1.jpeg',
+    beforeAlt: 'Old backyard shed before shed removal',
+    afterAlt: 'Cleared backyard space after shed removal'
+  },
+  {
     title: 'Basement Cleanout',
-    before: '/trash1before.jpg',
-    after: '/trash1after.jpg',
-    beforeAlt: 'Basement before junk removal Haverhill MA cleanout',
-    afterAlt: 'Basement after Dante trash removal cleanout'
+    caption: 'Crowded basement cleared out with open floor space left behind.',
+    before: '/before2.jpeg',
+    after: '/after2.jpeg',
+    beforeAlt: 'Cluttered basement before junk removal cleanout',
+    afterAlt: 'Open basement floor after Dante trash removal cleanout'
+  },
+  {
+    title: 'Room Cleanout',
+    caption: 'Packed room emptied so the hardwood floors and windows are usable again.',
+    before: '/before3.jpeg',
+    after: '/after3.jpeg',
+    beforeAlt: 'Packed room before home cleanout service',
+    afterAlt: 'Empty room after home junk removal cleanout'
   },
   {
     title: 'Garage Cleanout',
-    before: '/trash2before.jpg',
-    after: '/trash2after.jpg',
-    beforeAlt: 'Garage before cleanout services near me',
-    afterAlt: 'Garage after junk hauling Merrimack Valley'
+    caption: 'Stored household items and bulky junk hauled away from the garage.',
+    before: '/before4.jpeg',
+    after: '/after4.jpeg',
+    beforeAlt: 'Garage before household junk removal',
+    afterAlt: 'Garage after household junk removal'
   },
   {
-    title: 'Property Cleanup',
-    before: '/trash3before.jpg',
-    after: '/trash3after.jpg',
-    beforeAlt: 'Property before junk removal service',
-    afterAlt: 'Property after junk removal service'
+    title: 'Yard Debris Removal',
+    caption: 'Pile of wood debris removed from the yard, leaving the lawn clear.',
+    before: '/before5.jpeg',
+    after: '/after5.jpeg',
+    beforeAlt: 'Wood debris pile in yard before debris removal',
+    afterAlt: 'Cleared yard after wood debris removal'
   },
   {
-    title: 'Debris Hauling',
-    before: '/trash4before.jpg',
-    after: '/trash4after.jpg',
-    beforeAlt: 'Debris before construction debris removal Haverhill',
-    afterAlt: 'Debris after construction debris removal Haverhill'
-  },
-  {
-    title: 'Home Junk Removal',
-    before: '/trash5before.jpg',
-    after: '/trash5after.jpg',
-    beforeAlt: 'Home before junk removal appointment',
-    afterAlt: 'Home after junk removal appointment'
-  },
-  {
-    title: 'Full Cleanout',
-    before: '/trash6before.jpg',
-    after: '/trash6after.jpg',
-    beforeAlt: 'Space before full property cleanout',
-    afterAlt: 'Space after full property cleanout'
+    title: 'Hot Tub Removal',
+    caption: 'Old hot tub removed from the deck with the space cleared afterward.',
+    before: '/before6.jpeg',
+    after: '/after6.jpeg',
+    beforeAlt: 'Old hot tub on deck before removal',
+    afterAlt: 'Deck cleared after hot tub removal'
   }
 ];
 
@@ -177,6 +183,11 @@ export default function App() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="relative z-20 mx-auto max-w-6xl px-6 py-28 text-center">
+          <ImageWithFallback
+            src="/logo.JPG"
+            alt="Dante's Trash Removal logo"
+            className="mx-auto mb-8 h-28 w-auto max-w-[82vw] rounded-lg border border-white/20 bg-slate-950/80 object-contain p-3 shadow-2xl shadow-black/30 sm:h-36"
+          />
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-md">
             <Clock className="h-4 w-4 text-orange-400" />
             Always Open - Fast Response
@@ -270,7 +281,10 @@ export default function App() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between gap-4 p-5">
-                  <h3 className="text-xl font-black text-slate-950">{project.title}</h3>
+                  <div>
+                    <h3 className="mb-2 text-xl font-black text-slate-950">{project.title}</h3>
+                    <p className="text-sm text-slate-600">{project.caption}</p>
+                  </div>
                   <span className="hidden rounded bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700 sm:inline-flex">Cleaned out</span>
                 </div>
               </div>
@@ -440,6 +454,11 @@ export default function App() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 grid gap-10 md:grid-cols-3">
             <div>
+              <ImageWithFallback
+                src="/logo.JPG"
+                alt="Dante's Trash Removal logo"
+                className="mb-5 h-20 w-auto rounded-lg border border-white/10 bg-slate-900 object-contain p-2"
+              />
               <h3 className="mb-4 text-3xl font-black text-orange-400">Dante's Trash Removal</h3>
               <p className="text-slate-400">Fast, affordable, reliable junk removal based in Haverhill and serving Merrimack Valley.</p>
             </div>
