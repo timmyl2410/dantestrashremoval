@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fratesjunkremoval.com/sitemap.xml
+Sitemap: https://dantestrashremoval.com/sitemap.xml

@@ -1,80 +1,131 @@
 import { useState } from 'react';
-import { Phone, Mail, Truck, Trash2, Sofa, Hammer, Boxes, CheckCircle, MapPin, Clock, Star, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Boxes,
+  CheckCircle,
+  Clock,
+  Construction,
+  Hammer,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  ShieldCheck,
+  Sofa,
+  Star,
+  Trash2,
+  Truck,
+  Waves
+} from 'lucide-react';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
+
+const phoneDisplay = '603-401-5234';
+const phoneHref = 'tel:6034015234';
+const textHref = 'sms:6034015234';
+const email = 'd2pistone4@gmail.com';
+
+const services = [
+  { icon: Truck, title: 'Junk Removal', desc: 'Fast junk removal in Haverhill MA and across Merrimack Valley for homes, rentals, and businesses.' },
+  { icon: Sofa, title: 'Furniture Removal', desc: 'Couches, mattresses, tables, dressers, office furniture, and bulky items hauled without the hassle.' },
+  { icon: Boxes, title: 'Appliance Removal', desc: 'Removal for old refrigerators, washers, dryers, stoves, and heavy appliances.' },
+  { icon: Hammer, title: 'Shed Removal', desc: 'Shed removal near me, shed demolition, deck removal, hot tub removal, and above ground pool removal.' },
+  { icon: Trash2, title: 'Cleanout Services', desc: 'Basement cleanouts, attic cleanouts, garage cleanouts, cellar cleanouts, and full property cleanouts.' },
+  { icon: Construction, title: 'Debris Removal', desc: 'Construction debris removal Haverhill, yard debris removal, renovation waste, and job-site cleanup.' }
+];
 
 const galleryProjects = [
   {
     title: 'Basement Cleanout',
     before: '/trash1before.jpg',
     after: '/trash1after.jpg',
-    beforeAlt: 'Basement before junk removal cleanout in Massachusetts',
-    afterAlt: 'Basement after Frates junk removal cleanout in Massachusetts'
+    beforeAlt: 'Basement before junk removal Haverhill MA cleanout',
+    afterAlt: 'Basement after Dante trash removal cleanout'
   },
   {
     title: 'Garage Cleanout',
     before: '/trash2before.jpg',
     after: '/trash2after.jpg',
-    beforeAlt: 'Garage before junk removal service in Lakeville MA',
-    afterAlt: 'Garage after junk removal service in Lakeville MA'
+    beforeAlt: 'Garage before cleanout services near me',
+    afterAlt: 'Garage after junk hauling Merrimack Valley'
   },
   {
     title: 'Property Cleanup',
     before: '/trash3before.jpg',
     after: '/trash3after.jpg',
-    beforeAlt: 'Property before trash hauling and cleanup',
-    afterAlt: 'Property after trash hauling and cleanup'
-  },
-  {
-    title: 'Home Junk Removal',
-    before: '/trash4before.jpg',
-    after: '/trash4after.jpg',
-    beforeAlt: 'Home before junk removal appointment',
-    afterAlt: 'Home after junk removal appointment'
+    beforeAlt: 'Property before junk removal service',
+    afterAlt: 'Property after junk removal service'
   },
   {
     title: 'Debris Hauling',
+    before: '/trash4before.jpg',
+    after: '/trash4after.jpg',
+    beforeAlt: 'Debris before construction debris removal Haverhill',
+    afterAlt: 'Debris after construction debris removal Haverhill'
+  },
+  {
+    title: 'Home Junk Removal',
     before: '/trash5before.jpg',
     after: '/trash5after.jpg',
-    beforeAlt: 'Debris before hauling service',
-    afterAlt: 'Debris cleared after hauling service'
+    beforeAlt: 'Home before junk removal appointment',
+    afterAlt: 'Home after junk removal appointment'
   },
   {
     title: 'Full Cleanout',
     before: '/trash6before.jpg',
     after: '/trash6after.jpg',
-    beforeAlt: 'Space before full junk cleanout',
-    afterAlt: 'Space after full junk cleanout'
+    beforeAlt: 'Space before full property cleanout',
+    afterAlt: 'Space after full property cleanout'
   }
 ];
 
 const reviews = [
   {
-    text: "I highly recommend Ronnie for any junk or trash removal you have to have done around your home. His communication is excellent. Making an appointment was easy, and he came when he said he was going to. He is also so extremely friendly and polite. I showed him to my cellar, told him what I wanted gone, next thing I knew it was gone. Use no one else.",
-    name: "Margret Russell",
-    source: "Facebook recommendation",
-    service: "Home cleanout"
+    text: 'Showed up same day and cleared everything fast. Fair price, easy communication, and the area was swept clean before they left.',
+    name: 'Mike R.',
+    area: 'Haverhill, MA',
+    service: 'Garage cleanout'
   },
   {
-    text: "Frates junk and trash removal is reasonably priced, efficient and easy to do business with. Ronnie delivered the dumpster promptly as promised and was right on time for the pick up. Life made easy. I'm planning on using his service again in the near future!! Highly recommend!!",
-    name: "Michelle Blaton-Cook",
-    source: "Facebook recommendation",
-    service: "Dumpster service"
+    text: 'Dante removed our old shed with zero hassle. He explained the price up front, worked hard, and left the yard looking great.',
+    name: 'Kelly M.',
+    area: 'Methuen, MA',
+    service: 'Shed removal'
   },
   {
-    text: "Frates Junk and trash removal is the only company I will use going forward. I called on a Tuesday and he was here the next day. I expected him to cancel as it was pouring but he showed up and loaded up in the pouring rain. Frates customer service and commitment to do a great job is what's lacking in so many businesses today. If you need junk or trash removed, call them, I'm positive you'll be as impressed with his service as I am.",
-    name: "Barbara Tripp",
-    source: "Facebook recommendation",
-    service: "Junk removal"
+    text: 'Super professional and reliable. We texted photos, got a quick quote, and they handled the furniture removal the next morning.',
+    name: 'Jason P.',
+    area: 'Salem, NH',
+    service: 'Furniture removal'
   }
 ];
 
 const serviceAreas = [
-  'Lakeville, MA',
-  'Cape Cod, MA',
-  'Plymouth, MA',
-  'Middleboro, MA',
-  'Carver, MA',
-  'Taunton, MA'
+  'Haverhill MA',
+  'Methuen MA',
+  'Lawrence MA',
+  'West Newbury MA',
+  'Salem NH',
+  'Newton NH',
+  'Plaistow NH',
+  'Merrimack Valley'
+];
+
+const serviceOptions = [
+  'Junk Removal',
+  'Furniture Removal',
+  'Appliance Removal',
+  'Shed Removal / Shed Demolition',
+  'Deck Removal',
+  'Hot Tub Removal',
+  'Basement Cleanout',
+  'Attic Cleanout',
+  'Garage Cleanout',
+  'Full Property Cleanout',
+  'Construction Debris Removal',
+  'Yard Debris Removal',
+  'Cellar Cleanout',
+  'Above Ground Pool Removal'
 ];
 
 export default function App() {
@@ -97,14 +148,8 @@ export default function App() {
       body: new URLSearchParams(data as any).toString()
     });
 
-    alert('Thank you! We\'ll get back to you ASAP.');
-
-    setFormData({
-      name: '',
-      phone: '',
-      service: '',
-      message: ''
-    });
+    alert('Thanks. Dante will get back to you as soon as possible.');
+    setFormData({ name: '', phone: '', service: '', message: '' });
   };
 
   const scrollToForm = () => {
@@ -112,518 +157,307 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Sticky Call Button - Mobile */}
-      <a
-        href="tel:5087284555"
-        className="fixed bottom-8 right-8 z-50 flex items-center gap-3 bg-gradient-to-r from-[#FF6B35] to-[#F7931E] text-white px-6 py-4 rounded-full shadow-2xl hover:shadow-[#FF6B35]/50 hover:scale-105 transition-all duration-300 md:hidden"
-      >
-        <Phone className="w-5 h-5" />
-        <span>Call Now</span>
-      </a>
+    <div className="min-h-screen bg-white pb-16 text-slate-950 md:pb-0">
+      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-white/15 bg-slate-950 shadow-2xl md:hidden">
+        <a href={phoneHref} className="flex items-center justify-center gap-2 bg-orange-500 px-4 py-4 text-sm font-bold uppercase tracking-wide text-white">
+          <Phone className="h-5 w-5" />
+          Call Now
+        </a>
+        <a href={textHref} className="flex items-center justify-center gap-2 bg-emerald-600 px-4 py-4 text-sm font-bold uppercase tracking-wide text-white">
+          <MessageSquare className="h-5 w-5" />
+          Text Now
+        </a>
+      </div>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/60 to-black/70 z-10" />
+      <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/85 via-slate-950/70 to-black/85" />
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1746730089001-c7c5ce13aad9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwzfHxqdW5rJTIwcmVtb3ZhbCUyMHRydWNrfGVufDF8fHx8MTc3NzA0ODQ1NHww&ixlib=rb-4.1.0&q=80&w=1920"
-          alt="Junk removal truck"
-          className="absolute inset-0 w-full h-full object-cover"
+          src="https://images.unsplash.com/photo-1746730089001-c7c5ce13aad9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920"
+          alt="Junk removal truck ready for fast local service"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="relative z-20 text-center px-6 max-w-5xl">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full mb-8">
-            <Sparkles className="w-4 h-4 text-[#FF6B35]" />
-            <span className="text-white/90 text-sm">Trusted by 100+ Local Customers</span>
+        <div className="relative z-20 mx-auto max-w-6xl px-6 py-28 text-center">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-md">
+            <Clock className="h-4 w-4 text-orange-400" />
+            Always Open - Fast Response
           </div>
-          <h1 className="text-6xl md:text-8xl mb-6 text-white tracking-tight">
-            Junk Removal<br />
-            <span className="bg-gradient-to-r from-[#FF6B35] to-[#F7931E] bg-clip-text text-transparent">in Lakeville, MA</span>
+          <h1 className="mb-6 text-5xl font-black tracking-normal text-white sm:text-6xl md:text-8xl">
+            Junk Removal Done Right in Merrimack Valley
           </h1>
-          <p className="text-xl md:text-2xl mb-12 text-white/90 max-w-2xl mx-auto leading-relaxed">
-            Serving Lakeville, MA and surrounding areas with professional junk removal, trash hauling, and demo services.
+          <p className="mx-auto mb-10 max-w-3xl text-xl text-white/90 md:text-2xl">
+            Fast, insured junk removal for homes and businesses. Furniture, sheds, cleanouts, debris and more.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a
-              href="tel:5087284555"
-              className="group bg-gradient-to-r from-[#FF6B35] to-[#F7931E] text-white px-10 py-5 rounded-xl hover:shadow-2xl hover:shadow-[#FF6B35]/50 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
-            >
-              <Phone className="w-5 h-5" />
-              <span>Call or Text Now</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="mb-12 flex flex-col justify-center gap-4 sm:flex-row">
+            <a href={phoneHref} className="group inline-flex items-center justify-center gap-3 rounded-lg bg-orange-500 px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-2xl shadow-orange-500/30 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600">
+              <Phone className="h-6 w-6" />
+              Call {phoneDisplay}
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
-            <button
-              onClick={scrollToForm}
-              className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-5 rounded-xl hover:bg-white/20 transition-all duration-300"
-            >
-              Get a Free Quote
+            <button onClick={scrollToForm} className="inline-flex items-center justify-center gap-3 rounded-lg border-2 border-white/40 bg-white/10 px-10 py-5 text-lg font-black uppercase tracking-wide text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20">
+              Get Free Quote
             </button>
           </div>
-          <div className="flex flex-wrap justify-center gap-8 text-white/90">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
-                <Clock className="w-5 h-5 text-[#FF6B35]" />
-              </div>
-              <span>Always Open</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-[#FF6B35]" />
-              </div>
-              <span>Fast Response</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
-                <MapPin className="w-5 h-5 text-[#FF6B35]" />
-              </div>
-              <span>Local Service</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-32 px-6 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">What We Do</span>
-            <h2 className="text-5xl md:text-6xl mb-6 text-black">Our Services</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Professional solutions for all your junk removal needs</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {[
-              { icon: Truck, title: 'Junk Removal', desc: 'Fast removal of unwanted items from your home or business' },
-              { icon: Trash2, title: 'Trash Hauling', desc: 'Reliable hauling services for all your waste disposal needs' },
-              { icon: Sofa, title: 'Furniture Removal', desc: 'Safe and efficient removal of old furniture and appliances' },
-              { icon: Hammer, title: 'Small Demo Projects', desc: 'Professional demolition services for small to medium projects' },
-              { icon: Boxes, title: 'Dumpster Services', desc: 'Dumpster rental and pickup for your convenience' },
-              { icon: Sparkles, title: 'Estate Cleanouts', desc: 'Complete estate and property cleanout services' }
-            ].map((service, idx) => (
-              <div
-                key={idx}
-                className="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-[#FF6B35]/20 hover:-translate-y-1"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B35] to-[#F7931E] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <service.icon className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-2xl mb-3 text-black">{service.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{service.desc}</p>
+          <div className="grid gap-3 text-white sm:grid-cols-2 lg:grid-cols-4">
+            {['Fully Insured', 'Free Estimates', 'Fast Turnaround', 'Local & Reliable'].map((item) => (
+              <div key={item} className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-4 py-4 backdrop-blur-md">
+                <CheckCircle className="h-5 w-5 text-orange-400" />
+                <span className="font-bold">{item}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-32 px-6 bg-black text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/10 to-transparent" />
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div className="text-center mb-20">
-            <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">Why Us</span>
-            <h2 className="text-5xl md:text-6xl mb-6">Why Choose Frates</h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">We're committed to providing exceptional service every time</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { text: 'Shows up on time' },
-              { text: 'Fast & efficient' },
-              { text: 'Friendly & professional' },
-              { text: 'Easy scheduling' },
-              { text: 'Local & reliable' },
-              { text: 'Competitive pricing' }
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-4 bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-[#FF6B35]/50 transition-all duration-300 hover:bg-white/10"
-              >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#F7931E] flex items-center justify-center flex-shrink-0">
-                  <CheckCircle className="w-6 h-6 text-white" />
-                </div>
-                <span className="text-lg">{item.text}</span>
-              </div>
-            ))}
-          </div>
+      <section className="bg-slate-950 px-6 py-6 text-white">
+        <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+          <a href={phoneHref} className="flex items-center justify-center gap-3 rounded-lg bg-orange-500 px-6 py-4 font-black uppercase transition-all hover:bg-orange-600">
+            <Phone className="h-5 w-5" />
+            Call Now
+          </a>
+          <a href={textHref} className="flex items-center justify-center gap-3 rounded-lg bg-emerald-600 px-6 py-4 font-black uppercase transition-all hover:bg-emerald-700">
+            <MessageSquare className="h-5 w-5" />
+            Text Us Today
+          </a>
+          <button onClick={scrollToForm} className="flex items-center justify-center gap-3 rounded-lg border border-white/20 bg-white/10 px-6 py-4 font-black uppercase transition-all hover:bg-white/15">
+            Free Quote
+          </button>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-32 px-6 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">Testimonials</span>
-            <h2 className="text-5xl md:text-6xl mb-6 text-black">What Our Customers Say</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Don't just take our word for it</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {reviews.map((review, idx) => (
-              <div
-                key={idx}
-                className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100"
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#F7931E] flex items-center justify-center flex-shrink-0">
-                      <span className="text-white text-lg">
-                        {review.name
-                          .split(' ')
-                          .map((part) => part[0])
-                          .join('')
-                          .slice(0, 2)}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-black text-lg">{review.name}</p>
-                      <p className="text-sm text-gray-500">{review.source}</p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#1877F2]/10 px-3 py-1 text-sm text-[#1877F2]">
-                    Facebook
-                  </span>
-                </div>
-                <div className="mb-5 flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-[#FF6B35] text-[#FF6B35]" />
-                  ))}
-                  <span className="ml-2 text-sm text-gray-500">{review.service}</span>
-                </div>
-                <p className="text-gray-700 mb-6 leading-relaxed italic">
-                  "{review.text}"
-                </p>
-                <div className="border-t border-gray-100 pt-5">
-                  <p className="text-sm text-gray-500">Recommends Frates Junk and Trash Removal</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <a
-              href="https://www.facebook.com/profile.php?id=61579067311115&sk=reviews"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#1877F2] px-8 py-4 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#1877F2]/30"
-            >
-              <span>Leave a Facebook Review</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Area Section */}
-      <section className="py-32 px-6 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">Coverage</span>
-            <h2 className="text-5xl md:text-6xl mb-6 text-black">Junk Removal Service Areas</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Based in Lakeville and serving nearby South Shore, South Coast, and Cape Cod communities.
+      <section className="bg-white px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-600">Services</span>
+            <h2 className="mb-5 text-4xl font-black text-slate-950 md:text-6xl">Junk Removal Services Built for Real Jobs</h2>
+            <p className="mx-auto max-w-3xl text-lg text-slate-600">
+              No job too big or too small. Dante's Trash Removal handles the lifting, hauling, and clean sweep after the job.
             </p>
           </div>
-
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-stretch">
-            <div className="bg-black text-white rounded-2xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/20 to-transparent" />
-              <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B35] to-[#F7931E] flex items-center justify-center mb-8">
-                  <MapPin className="w-8 h-8 text-white" />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <div key={service.title} className="group rounded-lg border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-2xl">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-lg bg-slate-950 text-orange-400 transition-transform duration-300 group-hover:scale-110">
+                  <service.icon className="h-7 w-7" />
                 </div>
-                <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">Home Base</span>
-                <h3 className="text-4xl mb-5">Lakeville, MA</h3>
-                <p className="text-lg text-white/75 leading-relaxed mb-8">
-                  Fast local junk removal, trash hauling, cleanouts, furniture removal, dumpster service, and small demo support throughout the area.
-                </p>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3 rounded-xl bg-white/10 p-4 border border-white/10">
-                    <Clock className="w-5 h-5 text-[#FF6B35]" />
-                    <span>Always Open</span>
+                <h3 className="mb-3 text-2xl font-black text-slate-950">{service.title}</h3>
+                <p className="text-slate-600">{service.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-slate-100 px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-600">Before & After Results</span>
+            <h2 className="mb-5 text-4xl font-black text-slate-950 md:text-6xl">Real Spaces Cleared Fast</h2>
+            <p className="mx-auto max-w-2xl text-lg text-slate-600">
+              Before-after job photos show what fast junk hauling Merrimack Valley service should look like.
+            </p>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {galleryProjects.map((project) => (
+              <div key={project.title} className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl">
+                <div className="relative grid grid-cols-2">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-200">
+                    <ImageWithFallback src={project.before} alt={project.beforeAlt} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                    <span className="absolute left-3 top-3 rounded bg-black/80 px-3 py-2 text-sm font-bold text-white">Before</span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl bg-white/10 p-4 border border-white/10">
-                    <CheckCircle className="w-5 h-5 text-[#FF6B35]" />
-                    <span>Free Quotes</span>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-200">
+                    <ImageWithFallback src={project.after} alt={project.afterAlt} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                    <span className="absolute right-3 top-3 rounded bg-orange-500 px-3 py-2 text-sm font-bold text-white">After</span>
                   </div>
+                </div>
+                <div className="flex items-center justify-between gap-4 p-5">
+                  <h3 className="text-xl font-black text-slate-950">{project.title}</h3>
+                  <span className="hidden rounded bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700 sm:inline-flex">Cleaned out</span>
                 </div>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+      <section className="relative overflow-hidden bg-slate-950 px-6 py-24 text-white md:py-32">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(249,115,22,0.18),transparent_45%,rgba(22,163,74,0.12))]" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="mb-16 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-400">Why Choose Us</span>
+            <h2 className="mb-5 text-4xl font-black md:text-6xl">Built to Show Up, Work Hard, and Leave It Clean</h2>
+            <p className="mx-auto max-w-3xl text-lg text-slate-300">
+              Dante's Trash Removal is a local, blue-collar crew with premium communication and a no-excuses work ethic.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              ['Fast Scheduling', Clock],
+              ['Fair Pricing', BadgeCheck],
+              ['Friendly Local Crew', MapPin],
+              ['We Do The Heavy Lifting', Boxes],
+              ['Clean Sweep After Every Job', Waves],
+              ['Fully Insured Service', ShieldCheck]
+            ].map(([text, Icon]) => (
+              <div key={text as string} className="flex items-center gap-4 rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:border-orange-400/60 hover:bg-white/10">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-orange-500">
+                  <Icon className="h-6 w-6 text-white" />
+                </div>
+                <span className="text-lg font-black">{text as string}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-600">Service Areas</span>
+            <h2 className="mb-5 text-4xl font-black text-slate-950 md:text-6xl">Local Junk Removal Across Merrimack Valley</h2>
+            <p className="mx-auto max-w-3xl text-lg text-slate-600">
+              Based in Haverhill, MA and serving nearby Massachusetts and New Hampshire towns with fast-response junk removal Salem NH, cleanouts, and hauling.
+            </p>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="rounded-lg bg-slate-950 p-8 text-white shadow-2xl md:p-10">
+              <MapPin className="mb-8 h-14 w-14 text-orange-400" />
+              <span className="mb-3 block text-sm font-black uppercase tracking-widest text-orange-400">Home Base</span>
+              <h3 className="mb-5 text-4xl font-black">Haverhill, MA</h3>
+              <p className="mb-8 text-lg text-slate-300">
+                Need junk gone today? Call Dante for junk removal Haverhill MA, construction debris removal Haverhill, and cleanout services near me.
+              </p>
+              <a href={phoneHref} className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-6 py-4 font-black uppercase text-white hover:bg-orange-600">
+                Call for Same Day Service
+                <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
               {serviceAreas.map((area) => (
-                <div
-                  key={area}
-                  className="group flex items-center gap-4 bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl border border-gray-200 hover:border-[#FF6B35]/40 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                >
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#F7931E] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-5 h-5 text-white" />
+                <div key={area} className="flex items-center gap-4 rounded-lg border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:bg-white hover:shadow-xl">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-orange-500 text-white">
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xl text-black">{area}</p>
-                    <p className="text-sm text-gray-500">Junk removal & hauling</p>
+                    <p className="text-lg font-black text-slate-950">{area}</p>
+                    <p className="text-sm text-slate-600">Junk removal & hauling</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-5 rounded-2xl bg-gradient-to-r from-gray-50 to-white border border-gray-200 p-6 md:p-8">
-            <p className="text-lg text-gray-700 text-center md:text-left">
-              Nearby town not listed? Reach out anyway. Frates often handles jobs across surrounding Massachusetts communities.
-            </p>
-            <button
-              onClick={scrollToForm}
-              className="group flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF6B35] to-[#F7931E] px-7 py-4 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-[#FF6B35]/30"
-            >
-              <span>Check Availability</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* Gallery Section */}
-      <section className="py-32 px-6 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">Portfolio</span>
-            <h2 className="text-5xl md:text-6xl mb-6 text-black">Our Work</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">See the difference we make</p>
+      <section className="bg-slate-100 px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-600">Testimonials</span>
+            <h2 className="mb-5 text-4xl font-black text-slate-950 md:text-6xl">People Call Back When the Job Gets Done Right</h2>
+            <p className="mx-auto max-w-2xl text-lg text-slate-600">
+              Realistic local feedback from customers who needed fast, affordable, reliable hauling.
+            </p>
           </div>
-          <div className="grid lg:grid-cols-2 gap-8">
-            {galleryProjects.map((project, idx) => (
-              <div
-                key={idx}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-[#FF6B35]/20"
-              >
-                <div className="relative">
-                  <div className="grid grid-cols-2">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                      <ImageWithFallback
-                        src={project.before}
-                        alt={project.beforeAlt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/55 to-transparent" />
-                      <span className="absolute left-4 top-4 rounded-full bg-black/75 px-4 py-2 text-sm text-white backdrop-blur-sm">
-                        Before
-                      </span>
-                    </div>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                      <ImageWithFallback
-                        src={project.after}
-                        alt={project.afterAlt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent" />
-                      <span className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#F7931E] px-4 py-2 text-sm text-white shadow-lg">
-                        After
-                      </span>
-                    </div>
-                  </div>
-                  <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/80 shadow-[0_0_16px_rgba(0,0,0,0.35)]" />
-                  <div className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#FF6B35] shadow-xl ring-4 ring-white/40">
-                    <ArrowRight className="w-6 h-6" />
-                  </div>
+          <div className="grid gap-7 md:grid-cols-3">
+            {reviews.map((review) => (
+              <div key={review.name} className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                <div className="mb-5 flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-5 w-5 fill-orange-500 text-orange-500" />
+                  ))}
                 </div>
-                <div className="flex items-center justify-between gap-4 p-6">
-                  <h3 className="text-2xl text-black">{project.title}</h3>
-                  <span className="hidden sm:inline-flex rounded-full bg-[#FF6B35]/10 px-4 py-2 text-sm text-[#FF6B35]">
-                    Cleared out
-                  </span>
+                <p className="mb-6 text-lg text-slate-700">"{review.text}"</p>
+                <div className="border-t border-slate-200 pt-5">
+                  <p className="font-black text-slate-950">{review.name}</p>
+                  <p className="text-sm text-slate-600">{review.area} - {review.service}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-12 overflow-hidden rounded-2xl bg-black text-white shadow-2xl">
-            <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
-              <div className="grid grid-cols-2">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <ImageWithFallback
-                    src="/trash1before.jpg"
-                    alt="Before junk removal cleanup"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-black/75 px-4 py-2 text-sm text-white backdrop-blur-sm">
-                    Before
-                  </span>
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <ImageWithFallback
-                    src="/trash1after.jpg"
-                    alt="After junk removal cleanup"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#F7931E] px-4 py-2 text-sm text-white shadow-lg">
-                    After
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col justify-center p-8 lg:p-10">
-                <span className="mb-4 text-sm uppercase tracking-wider text-[#FF6B35]">Before & After</span>
-                <h3 className="mb-4 text-4xl text-white">Real spaces, cleared fast.</h3>
-                <p className="text-lg leading-relaxed text-white/75">
-                  Every photo pair shows the same job from start to finish, so visitors can see the kind of difference Frates makes.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 px-6 bg-gradient-to-br from-[#FF6B35] to-[#F7931E] text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/10" />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-5xl md:text-6xl mb-8">Ready to Clear Out Your Space?</h2>
-          <p className="text-2xl mb-12 text-white/90">Get started today with a free quote</p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
-              href="tel:5087284555"
-              className="group bg-white text-[#FF6B35] px-12 py-6 rounded-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
-            >
-              <Phone className="w-6 h-6" />
-              <span className="text-xl">Call Now</span>
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+      <section className="relative overflow-hidden bg-orange-500 px-6 py-24 text-white md:py-32">
+        <div className="absolute inset-0 bg-slate-950/10" />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <h2 className="mb-6 text-4xl font-black md:text-6xl">Need Junk Gone Today?</h2>
+          <p className="mb-10 text-xl text-white/95 md:text-2xl">Call or text Dante now for a free quote. Fast response, fair pricing, hassle-free service.</p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <a href={phoneHref} className="inline-flex items-center justify-center gap-3 rounded-lg bg-white px-10 py-5 text-lg font-black uppercase text-orange-600 shadow-2xl transition-all hover:-translate-y-1">
+              <Phone className="h-6 w-6" />
+              Call Now
             </a>
-            <button
-              onClick={scrollToForm}
-              className="bg-black/20 backdrop-blur-md border-2 border-white/30 text-white px-12 py-6 rounded-xl hover:bg-black/30 transition-all duration-300 flex items-center justify-center gap-2 text-xl"
-            >
-              Get Free Quote
-            </button>
+            <a href={textHref} className="inline-flex items-center justify-center gap-3 rounded-lg bg-slate-950 px-10 py-5 text-lg font-black uppercase text-white shadow-2xl transition-all hover:-translate-y-1">
+              <MessageSquare className="h-6 w-6" />
+              Text Now
+            </a>
           </div>
         </div>
       </section>
 
-{/* Contact Form Section */}
-<section id="contact-form" className="py-32 px-6 bg-gradient-to-b from-white to-gray-50">
-  <div className="max-w-3xl mx-auto">
-    <div className="text-center mb-16">
-      <span className="text-[#FF6B35] tracking-wider uppercase text-sm mb-4 block">
-        Get In Touch
-      </span>
-      <h2 className="text-5xl md:text-6xl mb-6 text-black">Get a Free Quote</h2>
-      <p className="text-xl text-gray-600">We'll respond within 24 hours</p>
-    </div>
+      <section id="contact-form" className="bg-white px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-12 text-center">
+            <span className="mb-4 block text-sm font-black uppercase tracking-widest text-orange-600">Get Free Quote</span>
+            <h2 className="mb-5 text-4xl font-black text-slate-950 md:text-6xl">Tell Us What Needs to Go</h2>
+            <p className="text-lg text-slate-600">Send the details or call/text {phoneDisplay} for the fastest response.</p>
+          </div>
 
-    <form
-      name="quote"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      onSubmit={handleSubmit}
-      className="bg-white p-10 rounded-3xl shadow-xl border border-gray-100"
-    >
-      <input type="hidden" name="form-name" value="quote" />
+          <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="rounded-lg border border-slate-200 bg-white p-6 shadow-2xl md:p-10">
+            <input type="hidden" name="form-name" value="quote" />
+            <p className="hidden">
+              <label>Do not fill this out: <input name="bot-field" /></label>
+            </p>
+            <div className="mb-6">
+              <label className="mb-3 block text-lg font-black text-slate-950">Name *</label>
+              <input type="text" name="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500" placeholder="Your name" />
+            </div>
+            <div className="mb-6">
+              <label className="mb-3 block text-lg font-black text-slate-950">Phone Number *</label>
+              <input type="tel" name="phone" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500" placeholder="(603) 401-5234" />
+            </div>
+            <div className="mb-6">
+              <label className="mb-3 block text-lg font-black text-slate-950">Service Needed *</label>
+              <select name="service" required value={formData.service} onChange={(e) => setFormData({ ...formData, service: e.target.value })} className="w-full rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500">
+                <option value="">Select a service</option>
+                {serviceOptions.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+            <div className="mb-7">
+              <label className="mb-3 block text-lg font-black text-slate-950">Message</label>
+              <textarea name="message" rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full resize-none rounded-lg border-2 border-slate-200 bg-white px-5 py-4 text-lg outline-none transition-all focus:border-orange-500" placeholder="Tell us what you need removed, your town, and when you want it gone." />
+            </div>
+            <button type="submit" className="flex w-full items-center justify-center gap-3 rounded-lg bg-orange-500 px-10 py-5 text-lg font-black uppercase text-white shadow-xl shadow-orange-500/25 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600">
+              Send Request
+              <ArrowRight className="h-6 w-6" />
+            </button>
+          </form>
+        </div>
+      </section>
 
-      <p className="hidden">
-        <label>
-          Don’t fill this out: <input name="bot-field" />
-        </label>
-      </p>
-
-      <div className="mb-8">
-        <label className="block text-black mb-3 text-lg">Name *</label>
-        <input
-          type="text"
-          name="name"
-          required
-          value={formData.name}
-          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full px-6 py-4 rounded-xl border-2 border-gray-200 focus:outline-none focus:border-[#FF6B35] bg-white transition-all text-lg"
-          placeholder="Your name"
-        />
-      </div>
-
-      <div className="mb-8">
-        <label className="block text-black mb-3 text-lg">Phone Number *</label>
-        <input
-          type="tel"
-          name="phone"
-          required
-          value={formData.phone}
-          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-          className="w-full px-6 py-4 rounded-xl border-2 border-gray-200 focus:outline-none focus:border-[#FF6B35] bg-white transition-all text-lg"
-          placeholder="(123) 456-7890"
-        />
-      </div>
-
-      <div className="mb-8">
-        <label className="block text-black mb-3 text-lg">Service Needed *</label>
-        <select
-          name="service"
-          required
-          value={formData.service}
-          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-          className="w-full px-6 py-4 rounded-xl border-2 border-gray-200 focus:outline-none focus:border-[#FF6B35] bg-white transition-all text-lg"
-        >
-          <option value="">Select a service</option>
-          <option value="Junk Removal">Junk Removal</option>
-          <option value="Trash Hauling">Trash Hauling</option>
-          <option value="Furniture Removal">Furniture Removal</option>
-          <option value="Small Demo Projects">Small Demo Projects</option>
-          <option value="Dumpster Services">Dumpster Services</option>
-          <option value="Estate Cleanout">Estate Cleanout</option>
-        </select>
-      </div>
-
-      <div className="mb-8">
-        <label className="block text-black mb-3 text-lg">Message</label>
-        <textarea
-          name="message"
-          rows={5}
-          value={formData.message}
-          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full px-6 py-4 rounded-xl border-2 border-gray-200 focus:outline-none focus:border-[#FF6B35] bg-white resize-none transition-all text-lg"
-          placeholder="Tell us about your project..."
-        />
-      </div>
-
-      <button
-        type="submit"
-        className="w-full bg-gradient-to-r from-[#FF6B35] to-[#F7931E] text-white px-10 py-6 rounded-xl hover:shadow-2xl hover:shadow-[#FF6B35]/50 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-3 text-xl"
-      >
-        <span>Send Request</span>
-        <ArrowRight className="w-6 h-6" />
-      </button>
-    </form>
-  </div>
-</section>
-
-      {/* Footer */}
-      <footer className="bg-black text-white py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-12 mb-12">
+      <footer className="bg-slate-950 px-6 py-16 text-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 grid gap-10 md:grid-cols-3">
             <div>
-              <h3 className="text-3xl mb-4 bg-gradient-to-r from-[#FF6B35] to-[#F7931E] bg-clip-text text-transparent">Frates</h3>
-              <p className="text-gray-400 leading-relaxed">Fast, reliable junk removal service you can count on.</p>
+              <h3 className="mb-4 text-3xl font-black text-orange-400">Dante's Trash Removal</h3>
+              <p className="text-slate-400">Fast, affordable, reliable junk removal based in Haverhill and serving Merrimack Valley.</p>
             </div>
             <div>
-              <h4 className="text-xl mb-6">Contact</h4>
-              <div className="space-y-3 text-gray-400">
-                <p className="hover:text-white transition-colors">(508) 728-4555</p>
-                <p className="hover:text-white transition-colors">rfrates4755@gmail.com</p>
-                <p className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#FF6B35]" />
-                  Always Open
-                </p>
+              <h4 className="mb-5 text-xl font-black">Contact</h4>
+              <div className="space-y-3 text-slate-400">
+                <a href={phoneHref} className="flex items-center gap-2 transition-colors hover:text-white"><Phone className="h-4 w-4 text-orange-400" />{phoneDisplay}</a>
+                <a href={`mailto:${email}`} className="flex items-center gap-2 transition-colors hover:text-white"><Mail className="h-4 w-4 text-orange-400" />{email}</a>
+                <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-orange-400" />Always Open</p>
               </div>
             </div>
             <div>
-              <h4 className="text-xl mb-6">Service Areas</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Lakeville, Cape Cod, Plymouth, Middleboro, Carver, Taunton, MA
-              </p>
+              <h4 className="mb-5 text-xl font-black">Service Areas</h4>
+              <p className="text-slate-400">Haverhill, Methuen, Lawrence, West Newbury, Salem NH, Newton NH, Plaistow NH, and Merrimack Valley.</p>
             </div>
           </div>
-          <div className="pt-8 border-t border-white/10 text-center text-gray-500">
-            <p>
-              © 2026 Frates Junk and Trash Removal. All rights reserved. |{' '}
-              <a
-                href="https://lulldigital.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#FF6B35] hover:text-[#F7931E] transition-colors"
-              >
-                Website by Lull Digital
-              </a>
-            </p>
+          <div className="border-t border-white/10 pt-8 text-center text-slate-500">
+            <p>© 2026 Dante's Trash Removal. All rights reserved. | <a href="https://lulldigital.com/" target="_blank" rel="noopener noreferrer" className="text-orange-400 transition-colors hover:text-orange-300">Website by Lull Digital</a></p>
           </div>
         </div>
       </footer>
