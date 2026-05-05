@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Netlify Forms</title>
+  </head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="service">
+        <option value="">Select a service</option>
+        <option value="Junk Removal">Junk Removal</option>
+        <option value="Furniture Removal">Furniture Removal</option>
+        <option value="Appliance Removal">Appliance Removal</option>
+        <option value="Shed Removal / Shed Demolition">Shed Removal / Shed Demolition</option>
+        <option value="Deck Removal">Deck Removal</option>
+        <option value="Hot Tub Removal">Hot Tub Removal</option>
+        <option value="Basement Cleanout">Basement Cleanout</option>
+        <option value="Attic Cleanout">Attic Cleanout</option>
+        <option value="Garage Cleanout">Garage Cleanout</option>
+        <option value="Full Property Cleanout">Full Property Cleanout</option>
+        <option value="Construction Debris Removal">Construction Debris Removal</option>
+        <option value="Yard Debris Removal">Yard Debris Removal</option>
+        <option value="Cellar Cleanout">Cellar Cleanout</option>
+        <option value="Above Ground Pool Removal">Above Ground Pool Removal</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
