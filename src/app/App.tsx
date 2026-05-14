@@ -185,7 +185,7 @@ export default function App() {
         />
         <div className="relative z-20 mx-auto max-w-6xl px-6 py-28 text-center">
           <ImageWithFallback
-            src="/logo.JPG"
+            src="/logo.png"
             alt="Dante's Trash Removal logo"
             className="mx-auto mb-8 h-28 w-auto max-w-[82vw] rounded-lg border border-white/20 bg-slate-950/80 object-contain p-3 shadow-2xl shadow-black/30 sm:h-36"
           />
@@ -460,7 +460,7 @@ export default function App() {
           <div className="mb-10 grid gap-10 md:grid-cols-3">
             <div>
               <ImageWithFallback
-                src="/logo.JPG"
+                src="/logo.png"
                 alt="Dante's Trash Removal logo"
                 className="mb-5 h-20 w-auto rounded-lg border border-white/10 bg-slate-900 object-contain p-2"
               />
